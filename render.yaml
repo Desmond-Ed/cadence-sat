@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: cadence-sat-api
+    runtime: docker
+    plan: free
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SOLVER_MAX_TIME_SECONDS
+        value: "5.0"
+      - key: SOLVER_NUM_WORKERS
+        value: "2"
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: llama-3.1-8b-instant
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: NEON_DATABASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false

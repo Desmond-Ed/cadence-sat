@@ -1,0 +1,50 @@
+name: CadenceSAT CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend Lint, Typecheck, Tests & 30-Scenario Eval
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync --all-groups
+      - name: Ruff lint
+        run: uv run ruff check src tests
+      - name: Mypy strict typecheck
+        run: uv run mypy --strict src
+      - name: Pytest suite
+        run: uv run pytest -v
+      - name: 30-Scenario Benchmark Suite
+        working-directory: .
+        run: uv run --project apps/api python benchmarks/eval_suite.py
+
+  frontend:
+    name: Frontend Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile || pnpm install
+      - name: TypeScript typecheck
+        run: pnpm --filter web exec tsc --noEmit
+      - name: Vite production build
+        run: pnpm --filter web build
