@@ -1,8 +1,25 @@
 # CadenceSAT (`cadence-sat`)
 
+[![CI](https://github.com/Desmond-Ed/cadence-sat/actions/workflows/ci.yml/badge.svg)](https://github.com/Desmond-Ed/cadence-sat/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Cloudflare%20Pages-F38020?logo=cloudflare&logoColor=white)](https://cadence-sat.pages.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Neuro-Symbolic Constraint Scheduler ("Natural Language → Exact Solver")** powered by **Google OR-Tools CP-SAT**, **FastAPI**, **Pydantic v2**, and **React + TypeScript**.
 
 LLMs never generate or edit schedules directly. Instead, CadenceSAT compiles natural-language scheduling rules into a strictly typed `ConstraintIR`, solves the exact combinatorial optimization problem with **OR-Tools CP-SAT**, verifies **0 hard-constraint violations** independently in pure Python, and isolates minimal mathematical conflict cores via CP-SAT's **Assumptions API (`add_assumptions` + `sufficient_assumptions_for_infeasibility`)**.
+
+---
+
+## Live Production Demo (60-Second Reviewer Walkthrough)
+
+- **Web Scheduler UI (Cloudflare Pages):** [https://cadence-sat.pages.dev](https://cadence-sat.pages.dev)
+- **CP-SAT Solver API (Render Free):** [https://cadence-sat-api.onrender.com/api/v1/health](https://cadence-sat-api.onrender.com/api/v1/health) *(note: Render free tier may take ~20–30s on first cold wake-up)*
+
+1. **Select a seeded scenario:** Choose **Freight & Fleet Dispatch** (`freight_weekly`) or **Clinic ICU Rostering** (`clinic_icu`).
+2. **Add a natural-language rule:** Type a constraint (e.g., *"Driver Sam can only work Mon-Wed"* or *"Max 2 tasks per driver"*) and compile it into validated `ConstraintIR` JSON.
+3. **Solve & inspect the Gantt:** Click **Solve** to run OR-Tools CP-SAT with independent pure-Python verification (`0` hard-constraint violations).
+4. **Trigger a conflict core:** Add an intentionally contradictory rule to see CP-SAT isolate the exact minimal conflicting rules via `sufficient_assumptions_for_infeasibility()`.
+5. **Export:** Download the solved roster directly as **CSV** or **iCal (`.ics`)**.
 
 ---
 
