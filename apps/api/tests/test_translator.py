@@ -148,3 +148,47 @@ async def test_llm_self_healing_pydantic_retry() -> None:
     assert len(resp.rules) == 1
     assert isinstance(resp.rules[0], MaxTasksRule)
     assert resp.rules[0].resource_id == "d1"
+
+
+@pytest.mark.asyncio
+async def test_strips_config_whitespace_and_surfaces_http_status_body() -> None:
+    tpl = build_freight_weekly_template()
+    captured: dict[str, object] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["url"] = str(request.url)
+        captured["auth"] = request.headers.get("authorization")
+        captured["body"] = json.loads(request.content.decode("utf-8"))
+        return httpx.Response(
+            404,
+            json={"error": {"message": "Model not found", "code": "model_not_found"}},
+        )
+
+    transport = httpx.MockTransport(handler)
+    async with httpx.AsyncClient(transport=transport) as client:
+        translator = RuleTranslator(
+            base_url="  https://mock.llm/v1/\n",
+            api_key="  test-key \n",
+            model=" llama-3.1-8b-instant\n",
+            http_client=client,
+        )
+        resp = await translator.translate(
+            TranslateRequest(
+                natural_language="ideally keep Driver Elena to 2 routes max",
+                resources=tpl.resources,
+                tasks=tpl.tasks,
+            )
+        )
+
+    assert captured["url"] == "https://mock.llm/v1/chat/completions"
+    assert captured["auth"] == "Bearer test-key"
+    assert isinstance(captured["body"], dict)
+    assert captured["body"]["model"] == "llama-3.1-8b-instant"
+
+    assert resp.compiler_mode == "deterministic_fallback"
+    assert any("HTTP 404" in w and "model_not_found" in w for w in resp.warnings)
+    assert len(resp.rules) == 1
+    assert isinstance(resp.rules[0], MaxTasksRule)
+    assert resp.rules[0].resource_id == "d2"
+    assert resp.rules[0].max_tasks == 2
+    assert resp.rules[0].hard is False

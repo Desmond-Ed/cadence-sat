@@ -241,7 +241,8 @@ def deterministic_parse_rules(request: TranslateRequest) -> TranslateResponse:
         # 2. MAX_TASKS
         max_match = re.search(
             r"(?:at most|max(?:imum)?|no more than|up to)\s+(\d+)\s*"
-            r"(?:routes?|shifts?|tasks?|assignments?)?",
+            r"(?:routes?|shifts?|tasks?|assignments?)?"
+            r"|(\d+)\s*(?:routes?|shifts?|tasks?|assignments?)?\s+max(?:imum)?\b",
             low,
         )
         if max_match:
@@ -249,7 +250,8 @@ def deterministic_parse_rules(request: TranslateRequest) -> TranslateResponse:
             if max_res_id is None:
                 warnings.append(f"Could not identify a resource in clause: '{clause}'.")
                 continue
-            max_val = int(max_match.group(1))
+            max_val_str = max_match.group(1) or max_match.group(2)
+            max_val = int(max_val_str)
             rules.append(
                 MaxTasksRule(
                     rule_id=rule_id,
@@ -342,9 +344,9 @@ class RuleTranslator:
         http_client: httpx.AsyncClient | None = None,
         max_retries: int = 2,
     ) -> None:
-        self.base_url = base_url.rstrip("/")
-        self.api_key = api_key
-        self.model = model
+        self.base_url = base_url.strip().rstrip("/")
+        self.api_key = api_key.strip()
+        self.model = model.strip()
         self.http_client = http_client
         self.max_retries = max_retries
 
@@ -437,6 +439,15 @@ class RuleTranslator:
                                 ),
                             }
                         )
+        except httpx.HTTPStatusError as exc:
+            detail = exc.response.text.strip()[:300]
+            fallback = deterministic_parse_rules(request)
+            fallback.warnings.insert(
+                0,
+                f"LLM endpoint HTTP {exc.response.status_code} ({detail}); "
+                "used deterministic offline fallback parser.",
+            )
+            return fallback
         except httpx.HTTPError as exc:
             fallback = deterministic_parse_rules(request)
             fallback.warnings.insert(
