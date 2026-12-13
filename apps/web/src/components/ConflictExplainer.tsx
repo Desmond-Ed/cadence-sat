@@ -21,23 +21,29 @@ export function ConflictExplainer({
   const userRuleIds = new Set(rules.map((r) => r.rule.rule_id));
 
   return (
-    <section className="rounded-2xl border border-rose-500/40 bg-rose-950/30 p-5 shadow-lg shadow-rose-950/20">
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/20 text-rose-400">
-            <AlertOctagon className="h-4 w-4" />
+    <section
+      role="alert"
+      aria-live="assertive"
+      aria-labelledby="conflict-core-heading"
+      className="rounded-2xl border border-rose-500/45 bg-rose-950/35 p-5 shadow-lg shadow-rose-950/25"
+    >
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/35">
+            <AlertOctagon className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-rose-200">
-              INFEASIBLE — Mathematical Conflict Core Isolated ({conflicts.length} rule
+            <h2 id="conflict-core-heading" className="text-sm font-semibold text-rose-100">
+              INFEASIBLE — Minimal Conflict Core Isolated ({conflicts.length} conflicting rule
               {conflicts.length > 1 ? "s" : ""})
-            </h3>
-            <p className="text-xs text-rose-300/80">
+            </h2>
+            <p className="mt-0.5 text-xs leading-relaxed text-rose-200/85">
               OR-Tools CP-SAT proved via{" "}
-              <code className="rounded bg-rose-950 px-1 py-0.5 font-mono text-[11px]">
+              <code className="rounded bg-rose-950/90 px-1.5 py-0.5 font-mono text-[11px] text-rose-200">
                 sufficient_assumptions_for_infeasibility()
               </code>{" "}
-              that these constraints cannot all hold simultaneously.
+              that these constraints cannot all hold simultaneously. Relax or disable one rule below
+              to restore feasibility.
             </p>
           </div>
         </div>
@@ -49,35 +55,35 @@ export function ConflictExplainer({
           return (
             <div
               key={conflict.rule_id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-slate-950/70 p-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/35 bg-slate-950/80 p-3.5"
             >
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="rounded bg-rose-500/20 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-rose-300">
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded bg-rose-500/20 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-rose-200">
                     {conflict.rule_id}
                   </span>
                   <span className="text-xs font-medium text-white">{conflict.source_text}</span>
                 </div>
-                <p className="text-[11px] text-slate-400">{conflict.explanation}</p>
+                <p className="text-xs text-slate-300">{conflict.explanation}</p>
               </div>
 
               {isUserRule && (
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => onRelaxRuleAndResolve(conflict.rule_id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-medium text-amber-200 transition hover:bg-amber-500/25"
+                    className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-amber-500/45 bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-500/25"
                   >
-                    <SlidersHorizontal className="h-3 w-3" />
-                    Make Soft & Re-Solve
+                    <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                    Make Soft &amp; Re-Solve
                   </button>
                   <button
                     type="button"
                     onClick={() => onDisableRuleAndResolve(conflict.rule_id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-rose-500 px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-rose-400"
+                    className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg bg-rose-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-400"
                   >
-                    <PowerOff className="h-3 w-3" />
-                    Disable Conflicting Rule & Re-Solve
+                    <PowerOff className="h-3.5 w-3.5" aria-hidden="true" />
+                    Disable &amp; Re-Solve
                   </button>
                 </div>
               )}
@@ -87,9 +93,9 @@ export function ConflictExplainer({
       </div>
 
       {suggestions.length > 0 && (
-        <div className="mt-3 rounded-xl border border-rose-500/20 bg-slate-950/40 p-3 text-xs text-rose-200/90">
-          <p className="mb-1 font-semibold text-rose-200">Suggested Relaxations</p>
-          <ul className="list-inside list-disc space-y-0.5 text-[11px]">
+        <div className="mt-3.5 rounded-xl border border-rose-500/25 bg-slate-950/55 p-3.5 text-xs text-rose-100">
+          <p className="mb-1.5 font-semibold text-rose-200">Suggested Relaxations</p>
+          <ul className="list-inside list-disc space-y-1 text-xs text-rose-200/90">
             {suggestions.map((s, idx) => (
               <li key={idx}>{s}</li>
             ))}
