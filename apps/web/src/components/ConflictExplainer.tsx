@@ -38,12 +38,8 @@ export function ConflictExplainer({
               {conflicts.length > 1 ? "s" : ""})
             </h2>
             <p className="mt-0.5 text-xs leading-relaxed text-rose-200/85">
-              OR-Tools CP-SAT proved via{" "}
-              <code className="rounded bg-rose-950/90 px-1.5 py-0.5 font-mono text-[11px] text-rose-200">
-                sufficient_assumptions_for_infeasibility()
-              </code>{" "}
-              that these constraints cannot all hold simultaneously. Relax or disable one rule below
-              to restore feasibility.
+              OR-Tools CP-SAT proved that these constraints cannot all hold simultaneously. Relax or
+              disable one rule below to restore feasibility.
             </p>
           </div>
         </div>
@@ -58,12 +54,7 @@ export function ConflictExplainer({
               className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/35 bg-slate-950/80 p-3.5"
             >
               <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded bg-rose-500/20 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-rose-200">
-                    {conflict.rule_id}
-                  </span>
-                  <span className="text-xs font-medium text-white">{conflict.source_text}</span>
-                </div>
+                <div className="text-xs font-semibold text-white">{conflict.source_text}</div>
                 <p className="text-xs text-slate-300">{conflict.explanation}</p>
               </div>
 

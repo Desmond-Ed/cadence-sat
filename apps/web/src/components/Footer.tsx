@@ -14,8 +14,8 @@ export function Footer() {
             ·
           </span>
           <span>
-            Neuro-Symbolic Separation: LLM compiles ConstraintIR JSON → Google OR-Tools CP-SAT
-            solves &amp; verifies 0 hard violations
+            Powered by Google OR-Tools CP-SAT · Verified 0 Hard Violations &amp; Minimal Conflict
+            Core Diagnostics
           </span>
         </div>
 

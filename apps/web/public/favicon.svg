@@ -1,10 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#6366f1" stroke-opacity="0.45" stroke-width="2"/>
-  <rect x="12" y="16" width="16" height="8" rx="3" fill="#6366f1"/>
-  <rect x="32" y="16" width="20" height="8" rx="3" fill="#334155"/>
-  <rect x="12" y="28" width="10" height="8" rx="3" fill="#334155"/>
-  <rect x="26" y="28" width="26" height="8" rx="3" fill="#10b981"/>
-  <rect x="12" y="40" width="24" height="8" rx="3" fill="#818cf8"/>
-  <rect x="40" y="40" width="12" height="8" rx="3" fill="#334155"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="cs-ring" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="cs-edge" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer hexagonal constraint frame -->
+  <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="url(#cs-ring)" stroke-width="4" stroke-linejoin="round" fill="#1E1B4B" fill-opacity="0.65"/>
+  <!-- Geometric node-graph edges -->
+  <path d="M32 18 L46 28 L40 45 L24 45 L18 28 Z" stroke="url(#cs-edge)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M32 18 L32 33 M18 28 L32 33 M46 28 L32 33 M24 45 L32 33 M40 45 L32 33" stroke="#818CF8" stroke-width="2.2" opacity="0.85"/>
+  <!-- SAT variable nodes -->
+  <circle cx="32" cy="18" r="4.2" fill="#22D3EE"/>
+  <circle cx="46" cy="28" r="3.8" fill="#A78BFA"/>
+  <circle cx="40" cy="45" r="3.8" fill="#6366F1"/>
+  <circle cx="24" cy="45" r="3.8" fill="#22D3EE"/>
+  <circle cx="18" cy="28" r="3.8" fill="#818CF8"/>
+  <circle cx="32" cy="33" r="5" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.5"/>
 </svg>
