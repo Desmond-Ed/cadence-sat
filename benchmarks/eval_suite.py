@@ -491,8 +491,8 @@ def main() -> int:
     print(f"| Feasible Scenarios Solved | {feasible_count - greedy_violations_scenarios}/{feasible_count} | {feasible_passed}/{feasible_count} |")
     print(f"| Hard-Constraint Violation Rate | {greedy_viol_rate:.1f}% | {cadence_viol_rate:.1f}% |")
     print(f"| Exact Infeasibility Conflict Core ({infeasible_count} tests) | 0.0% (no diagnostics) | {conflict_acc:.1f}% ({conflict_detected_count}/{infeasible_count}) |")
-    print(f"| Mean Solve Latency | — | {mean_ms:.1f} ms |")
-    print(f"| P95 Solve Latency | — | {p95_ms:.1f} ms |\n")
+    print(f"| Mean Solve Latency | - | {mean_ms:.1f} ms |")
+    print(f"| P95 Solve Latency | - | {p95_ms:.1f} ms |\n")
 
     if failures:
         print("FAILURES:")

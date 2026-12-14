@@ -1,6 +1,6 @@
-# CadenceSAT — Complete Master Specification (v1.0)
+# CadenceSAT: Complete Master Specification (v1.0)
 
-**Project:** CadenceSAT (`cadence-sat`) — Open-Source Neuro-Symbolic Constraint Scheduler ("Natural Language -> Exact Solver")
+**Project:** CadenceSAT (`cadence-sat`) - Open-Source Neuro-Symbolic Constraint Scheduler ("Natural Language -> Exact Solver")
 
 **Core Engine:** Python 3.12 + FastAPI + Pydantic v2 + Google OR-Tools CP-SAT (`ortools>=9.15`)
 

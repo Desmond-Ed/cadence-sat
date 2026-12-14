@@ -159,7 +159,7 @@ export function GanttMatrix({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 id="schedule-matrix-heading" className="text-sm font-semibold text-white">
-            {template.title} — Schedule {viewMode === "matrix" ? "Matrix" : "Agenda"}
+            {template.title}: Schedule {viewMode === "matrix" ? "Matrix" : "Agenda"}
           </h2>
           <p className="mt-0.5 text-xs text-slate-400">{template.description}</p>
         </div>

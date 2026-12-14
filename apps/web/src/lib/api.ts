@@ -54,7 +54,7 @@ async function requestJson<T>(path: string, options?: RequestOptions): Promise<T
     }
     if (err instanceof TypeError) {
       throw new Error(
-        "Unable to reach the CadenceSAT solver API. The free-tier container may still be waking up — retry in a few seconds.",
+        "Unable to reach the CadenceSAT solver API. The free-tier container may still be waking up; retry in a few seconds.",
       );
     }
     throw err;

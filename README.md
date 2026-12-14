@@ -56,8 +56,8 @@ Evaluated across **15 Freight & Fleet Dispatch** and **15 Clinic & Nurse Rosteri
 | Feasible Scenarios Solved | 0/22 | 22/22 |
 | Hard-Constraint Violation Rate | 100.0% | 0.0% |
 | Exact Infeasibility Conflict Core (8 tests) | 0.0% (no diagnostics) | 100.0% (8/8) |
-| Mean Solve Latency | — | 53.7 ms |
-| P95 Solve Latency | — | 91.0 ms |
+| Mean Solve Latency | - | 53.7 ms |
+| P95 Solve Latency | - | 91.0 ms |
 
 ---
 
@@ -72,7 +72,7 @@ Evaluated across **15 Freight & Fleet Dispatch** and **15 Clinic & Nurse Rosteri
 
 ## Local Quickstart
 
-### Backend (`apps/api` — Python 3.12 + `uv`)
+### Backend (`apps/api`: Python 3.12 + `uv`)
 
 ```bash
 cd apps/api
@@ -91,7 +91,7 @@ cd ../..
 uv run --project apps/api python benchmarks/eval_suite.py
 ```
 
-### Frontend (`apps/web` — React + Vite + TypeScript + Tailwind)
+### Frontend (`apps/web`: React + Vite + TypeScript + Tailwind)
 
 ```bash
 pnpm install

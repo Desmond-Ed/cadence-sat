@@ -1,4 +1,4 @@
-# Milestone 1 Core Specification — CadenceSAT v1.0
+# Milestone 1 Core Specification: CadenceSAT v1.0
 
 ## 1. Objective
 Scaffold the CadenceSAT repository (`apps/api`, `apps/web`, `migrations/`, `benchmarks/`), freeze the Pydantic v2 `ConstraintIR` and CP-SAT solver contracts, create seeded Freight Dispatch and Clinic Rostering fixtures, and verify a passing `pytest` + `mypy --strict` + Vite build baseline.

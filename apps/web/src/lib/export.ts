@@ -106,7 +106,7 @@ export function buildScheduleIcs(template: ScenarioTemplate, assignments: Assign
 
     const end = new Date(start.getTime() + durationHours * 3600 * 1000);
 
-    const summary = `${task?.name ?? item.task_id} — ${resource?.name ?? item.resource_id}`;
+    const summary = `${task?.name ?? item.task_id} - ${resource?.name ?? item.resource_id}`;
     const description = [
       `Scenario: ${template.title}`,
       `Slot: ${slotLabel} (index ${item.slot})`,

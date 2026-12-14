@@ -34,7 +34,7 @@ export function ConflictExplainer({
           </div>
           <div>
             <h2 id="conflict-core-heading" className="text-sm font-semibold text-rose-100">
-              INFEASIBLE — Minimal Conflict Core Isolated ({conflicts.length} conflicting rule
+              INFEASIBLE: Minimal Conflict Core Isolated ({conflicts.length} conflicting rule
               {conflicts.length > 1 ? "s" : ""})
             </h2>
             <p className="mt-0.5 text-xs leading-relaxed text-rose-200/85">

@@ -187,7 +187,7 @@ export function RuleComposer({
                 const isConflictDemo = conflictPrompt === sample;
                 return (
                   <option key={sample} value={sample}>
-                    {isConflictDemo ? `Conflict Demo — ${sample}` : sample}
+                    {isConflictDemo ? `Conflict Demo: ${sample}` : sample}
                   </option>
                 );
               })}

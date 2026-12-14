@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "cadence-sat"
 version = "1.0.0"
-description = "CadenceSAT — Neuro-Symbolic Constraint Scheduler powered by Google OR-Tools CP-SAT"
+description = "CadenceSAT: Neuro-Symbolic Constraint Scheduler powered by Google OR-Tools CP-SAT"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115.0",
